@@ -1,3 +1,6 @@
+import java.util.Random;
+
+ArrayList<Team> teamData;
 void main() {
     loadDataFiles();
     loadHistoryFile();
@@ -26,13 +29,27 @@ void mainMenuPrompt() {
     }
 }
 void quizPrompt() {
-
+    Random r = new Random();
+    int n = r.nextInt(teamData.size());
+    Team t = teamData.get(n);
+    IO.println("What year were the " + t.getName() + " founded?");
+    try {
+        int answer = Integer.parseInt(IO.readln());
+        if (answer == t.getYear()) {
+            IO.println("Correct.");
+        } else {
+            IO.println("Incorrect. Correct answer is " + t.getYear() + ".");
+        }
+    } catch (NumberFormatException e) {
+        IO.println("Invalid Response.");
+    }
 }
 void listHistory() {
 
 }
 void loadDataFiles() {
-
+    DataFileParser dfp = new DataFileParser();
+    teamData = dfp.parseTeamData();
 }
 void loadHistoryFile() {
 
