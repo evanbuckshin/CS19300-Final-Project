@@ -43,7 +43,12 @@ public class DataFileParser {
                 String name = record.get("display_first_last");
                 String team = record.get("team_name");
                 String school = record.get("school");
-                int draftYear = Integer.parseInt(record.get("draft_year"));
+                int draftYear = 0;
+                if (record.get("draft_year").equals("Undrafted")) {
+                    draftYear = -1;
+                } else {
+                    draftYear = Integer.parseInt(record.get("draft_year"));
+                }
                 al.add(new Player(name, team, school, draftYear));
             }
         } catch (NumberFormatException | IOException e) {

@@ -33,9 +33,8 @@ void mainMenuPrompt() {
                         case 2 -> playerPromptSchool();
                         case 3 -> playerPromptDraftYear();
                     }
-                    playerPromptDraftYear();
                 }
-                double score = (double) ((double) correctCount / (double) questionCount) * 100;
+                double score = ((double) correctCount / (double) questionCount) * 100;
 
                 // need to add a timestamp here...
                 IO.println("Your score is: " + String.format("%.2f", score) + "%");
@@ -45,7 +44,7 @@ void mainMenuPrompt() {
             } else if (choice == 2) {
                 listHistory();
             } else if (choice == 3) {
-                IO.println("This quiz is meant to strengthen your knowledge within NBA basketball. You will be given a certain number of multiple choice questions, and you will answer them by typing in '1', '2', '3' or '4'. Your score will then be calculated and given back to you. Good luck.");
+                IO.println("This quiz is meant to strengthen your knowledge within NBA basketball. You will be given a certain number of questions, \nand you will answer them by typing in the right answers. Your score will then be calculated and given back to you. \nFor teams and schools, type in the exact answers with the first letter of each word capitalized. For numbers, type in exact number. Good luck.");
             } else if (choice == 0) {
                 IO.println("Goodbye.");
                 running = false;
@@ -113,7 +112,7 @@ void playerPromptDraftYear() {
     Random r = new Random();
     int n = r.nextInt(playerData.size());
     Player p = playerData.get(n);
-    IO.println("What year was " + p.getName() + " drafted?");
+    IO.println("What year was " + p.getName() + " drafted? Enter '-1' for players that went undrafted.");
     try {
         int answer = Integer.parseInt(IO.readln());
         if (answer == p.getDraftYear()) {
