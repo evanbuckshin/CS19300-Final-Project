@@ -23,6 +23,30 @@ public class DataFileParser {
                 al.add(new Team(name, year));
             }
         } catch (IOException e) {
+            IO.println("Could not read file: " + e.getMessage());
+        }
+        return al;
+    }
+    ArrayList<Player> parsePlayerData() {
+        ArrayList<Player> al = new ArrayList<>();
+        CSVFormat format = CSVFormat.DEFAULT.builder()
+                .setHeader()
+                .setSkipHeaderRecord(true)
+                .get();
+
+        try (Reader reader = Files.newBufferedReader(Paths.get("src/data/common_player_info.csv"))) {
+            for (CSVRecord record : format.parse(reader)) {
+                String flag = record.get("greatest_75_flag");
+                if (flag.equals("N")) {
+                    continue;
+                }
+                String name = record.get("display_first_last");
+                String team = record.get("team_name");
+                String school = record.get("school");
+                int draftYear = Integer.parseInt(record.get("draft_year"));
+                al.add(new Player(name, team, school, draftYear));
+            }
+        } catch (NumberFormatException | IOException e) {
             System.out.println("Could not read file: " + e.getMessage());
         }
         return al;

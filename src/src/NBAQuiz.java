@@ -3,11 +3,16 @@ int questionCount = 0;
 int correctCount = 0;
 String scoreList = "Score History:";
 ArrayList<Team> teamData;
+ArrayList<Player> playerData;
+
+// There are zero javadoc comments anywhere
 void main() {
     loadDataFiles();
     loadHistoryFile();
     mainMenuPrompt();
 }
+
+
 void mainMenuPrompt() {
     boolean running = true;
     while (running) {
@@ -19,10 +24,23 @@ void mainMenuPrompt() {
                 questionCount = 0;
                 difficultyChoice();
                 for (int i = 0; i < questionCount; i++) {
-                    quizPrompt();
+                    Random r = new Random();
+                    int nextQuestion = r.nextInt(4);
+
+                    switch (nextQuestion) {
+                        case 0 -> teamPrompt();
+                        case 1 -> playerPromptTeam();
+                        case 2 -> playerPromptSchool();
+                        case 3 -> playerPromptDraftYear();
+                    }
+                    playerPromptDraftYear();
                 }
                 double score = (double) ((double) correctCount / (double) questionCount) * 100;
+
+                // need to add a timestamp here...
                 IO.println("Your score is: " + String.format("%.2f", score) + "%");
+
+                // StringBuffer is more efficient but ok for phase 1
                 scoreList = scoreList + "\n" + String.format("%.2f", score) + "%";
             } else if (choice == 2) {
                 listHistory();
@@ -39,7 +57,8 @@ void mainMenuPrompt() {
         }
     }
 }
-void quizPrompt() {
+
+void teamPrompt() {
     Random r = new Random();
     int n = r.nextInt(teamData.size());
     Team t = teamData.get(n);
@@ -56,16 +75,70 @@ void quizPrompt() {
         IO.println("Invalid Response.");
     }
 }
+void playerPromptTeam() {
+    Random r = new Random();
+    int n = r.nextInt(playerData.size());
+    Player p = playerData.get(n);
+    IO.println("What team did " + p.getName() + " last play for? If they are retired, what team are they most associated with?");
+    try {
+        String answer = IO.readln();
+        if (answer.equals(p.getTeam())) {
+            IO.println("Correct.");
+            correctCount++;
+        } else {
+            IO.println("Incorrect. Correct answer is " + p.getTeam() + ".");
+        }
+    } catch (NumberFormatException e) {
+        IO.println("Invalid Response.");
+    }
+}
+void playerPromptSchool() {
+    Random r = new Random();
+    int n = r.nextInt(playerData.size());
+    Player p = playerData.get(n);
+    IO.println("What school did " + p.getName() + " attend?");
+    try {
+        String answer = IO.readln();
+        if (answer.equals(p.getSchool())) {
+            IO.println("Correct.");
+            correctCount++;
+        } else {
+            IO.println("Incorrect. Correct answer is " + p.getSchool() + ".");
+        }
+    } catch (NumberFormatException e) {
+        IO.println("Invalid Response.");
+    }
+}
+void playerPromptDraftYear() {
+    Random r = new Random();
+    int n = r.nextInt(playerData.size());
+    Player p = playerData.get(n);
+    IO.println("What year was " + p.getName() + " drafted?");
+    try {
+        int answer = Integer.parseInt(IO.readln());
+        if (answer == p.getDraftYear()) {
+            IO.println("Correct.");
+            correctCount++;
+        } else {
+            IO.println("Incorrect. Correct answer is " + p.getDraftYear() + ".");
+        }
+    } catch (NumberFormatException e) {
+        IO.println("Invalid Response.");
+    }
+}
 void listHistory() {
     IO.println(scoreList);
 }
 void loadDataFiles() {
     DataFileParser dfp = new DataFileParser();
     teamData = dfp.parseTeamData();
+    playerData = dfp.parsePlayerData();
 }
 void loadHistoryFile() {
 
 }
+
+// future enhancement: difficulty should mix type of questions, not just number asked...
 void difficultyChoice() {
     try {
         int choice = Integer.parseInt(IO.readln("1. Easy Mode (5 questions)\n2. Medium Mode (10 questions)\n3. Hard Mode (15 questions)\n"));
