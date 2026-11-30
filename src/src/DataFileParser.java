@@ -6,7 +6,11 @@ import java.io.Reader;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
-// This is a class that is responsible for loading all of the quiz data.
+
+/** This is a class that is responsible for loading all of the quiz data.
+  * All files are csv formatted from kaggle.com. Only team and player data have been implemented, future questions
+  * will expand upon new data files. Data is loaded in ArrayLists and is stored at the class level.
+  */
 public class DataFileParser {
     ArrayList<Team> parseTeamData() {
         ArrayList<Team> al = new ArrayList<>();

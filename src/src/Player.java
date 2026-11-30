@@ -1,4 +1,6 @@
-// This is a class that provides the fields of an NBA player.
+/** This is a class that provides the fields of an NBA player.
+  *
+  */
 public class Player {
     String name;
     String team;

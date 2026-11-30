@@ -74,6 +74,7 @@ Your score is: 20.00%
 - [x] Save results in memory
 - [ ] Save results between runs
 - [ ] GUI / web interface
+- [ ] Implement multiple choice for question responses
 
 ## Demo
 [3-minute walkthrough](https://youtu.be/example)

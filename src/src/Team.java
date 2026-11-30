@@ -1,4 +1,6 @@
-// This is a class that provides the fields of an NBA team.
+/** This is a class that provides the fields of an NBA team.
+  *
+  */
 public class Team {
     String name;
     int year;
