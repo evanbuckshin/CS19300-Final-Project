@@ -5,14 +5,14 @@ String scoreList = "Score History:";
 ArrayList<Team> teamData;
 ArrayList<Player> playerData;
 
-// There are zero javadoc comments anywhere
+// This is a main method that calls other methods to load the data files and carry out the quiz.
 void main() {
     loadDataFiles();
     loadHistoryFile();
     mainMenuPrompt();
 }
 
-
+// This is the main quiz game prompt that gives the user a menu of choices and allows them to play the game.
 void mainMenuPrompt() {
     boolean running = true;
     while (running) {
@@ -56,7 +56,7 @@ void mainMenuPrompt() {
         }
     }
 }
-
+// This is a method that quizzes the user for team related questions.
 void teamPrompt() {
     Random r = new Random();
     int n = r.nextInt(teamData.size());
@@ -74,6 +74,7 @@ void teamPrompt() {
         IO.println("Invalid Response.");
     }
 }
+// This is a method that quizzes the user for player related questions in regard to which team they played for.
 void playerPromptTeam() {
     Random r = new Random();
     int n = r.nextInt(playerData.size());
@@ -91,6 +92,7 @@ void playerPromptTeam() {
         IO.println("Invalid Response.");
     }
 }
+// This is a method that quizzes the user for player related questions in regard to which school they attended.
 void playerPromptSchool() {
     Random r = new Random();
     int n = r.nextInt(playerData.size());
@@ -108,6 +110,7 @@ void playerPromptSchool() {
         IO.println("Invalid Response.");
     }
 }
+// This is a method that quizzes the user for player related questions in regard to what year they were drafted.
 void playerPromptDraftYear() {
     Random r = new Random();
     int n = r.nextInt(playerData.size());
@@ -125,34 +128,39 @@ void playerPromptDraftYear() {
         IO.println("Invalid Response.");
     }
 }
+// This is a method that lists the history of the scores received during the program's runtime.
 void listHistory() {
     IO.println(scoreList);
 }
+// This is a method that parses the data files used to develop questions.
 void loadDataFiles() {
     DataFileParser dfp = new DataFileParser();
     teamData = dfp.parseTeamData();
     playerData = dfp.parsePlayerData();
 }
+// Intended to persist the user's score history when they exit the program. The data will be stored in files.
 void loadHistoryFile() {
 
 }
 
-// future enhancement: difficulty should mix type of questions, not just number asked...
+// This is a method that prompts the user to choose between 5, 10 and 15 questions to be on their quiz.
 void difficultyChoice() {
     boolean invalidInput = true;
     while (invalidInput) {
         try {
             int choice = Integer.parseInt(IO.readln("1. Easy Mode (5 questions)\n2. Medium Mode (10 questions)\n3. Hard Mode (15 questions)\n"));
-            invalidInput = false;
             if (choice == 1) {
                 IO.println("Easy Mode selected");
                 questionCount = 5;
+                invalidInput = false;
             } else if (choice == 2) {
                 IO.println("Medium Mode selected");
                 questionCount = 10;
+                invalidInput = false;
             } else if (choice == 3) {
                 IO.println("Hard Mode selected");
                 questionCount = 15;
+                invalidInput = false;
             } else {
                 IO.println("Invalid Response.");
             }

@@ -6,7 +6,7 @@ import java.io.Reader;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
-
+// This is a class that is responsible for loading all of the quiz data.
 public class DataFileParser {
     ArrayList<Team> parseTeamData() {
         ArrayList<Team> al = new ArrayList<>();
@@ -22,6 +22,8 @@ public class DataFileParser {
                 al.add(new Team(name, year));
             }
         } catch (IOException e) {
+            IO.println("Error reading team csv file ");
+            e.printStackTrace();
             System.exit(-1);
         }
         return al;
@@ -51,6 +53,8 @@ public class DataFileParser {
                 al.add(new Player(name, team, school, draftYear));
             }
         } catch (NumberFormatException | IOException e) {
+            IO.println("Error reading player csv file ");
+            e.printStackTrace();
             System.exit(-1);
         }
         return al;
