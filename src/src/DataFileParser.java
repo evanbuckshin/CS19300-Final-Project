@@ -23,7 +23,7 @@ public class DataFileParser {
                 al.add(new Team(name, year));
             }
         } catch (IOException e) {
-            IO.println("Could not read file: " + e.getMessage());
+            System.exit(-1);
         }
         return al;
     }
@@ -52,7 +52,7 @@ public class DataFileParser {
                 al.add(new Player(name, team, school, draftYear));
             }
         } catch (NumberFormatException | IOException e) {
-            System.out.println("Could not read file: " + e.getMessage());
+            System.exit(-1);
         }
         return al;
     }

@@ -139,21 +139,25 @@ void loadHistoryFile() {
 
 // future enhancement: difficulty should mix type of questions, not just number asked...
 void difficultyChoice() {
-    try {
-        int choice = Integer.parseInt(IO.readln("1. Easy Mode (5 questions)\n2. Medium Mode (10 questions)\n3. Hard Mode (15 questions)\n"));
-        if (choice == 1) {
-            IO.println("Easy Mode selected");
-            questionCount = 5;
-        } else if (choice == 2) {
-            IO.println("Medium Mode selected");
-            questionCount = 10;
-        } else if (choice == 3) {
-            IO.println("Hard Mode selected");
-            questionCount = 15;
-        } else {
+    boolean invalidInput = true;
+    while (invalidInput) {
+        try {
+            int choice = Integer.parseInt(IO.readln("1. Easy Mode (5 questions)\n2. Medium Mode (10 questions)\n3. Hard Mode (15 questions)\n"));
+            invalidInput = false;
+            if (choice == 1) {
+                IO.println("Easy Mode selected");
+                questionCount = 5;
+            } else if (choice == 2) {
+                IO.println("Medium Mode selected");
+                questionCount = 10;
+            } else if (choice == 3) {
+                IO.println("Hard Mode selected");
+                questionCount = 15;
+            } else {
+                IO.println("Invalid Response.");
+            }
+        } catch (NumberFormatException e) {
             IO.println("Invalid Response.");
         }
-    } catch (NumberFormatException e) {
-        IO.println("Invalid Response.");
     }
 }
