@@ -2,7 +2,8 @@
 Java quiz that gives the user a certain amount of questions and relies on user input to generate a test score.
 ## The Problem
 Many people claim to have NBA knowledge, known commonly as "ball knowledge", without actually having it. This program is meant to truly test the user to see whether they actually know true NBA Basketball facts.
-
+## Why I Care
+Basketball has been one of my favorite topics throughout my life. Whenever I went to school, I would talk about the NBA to my friends. I wanted to create a program that was somewhat related to my favorite topic, and a test to see if people have basketball knowledge seemed like the perfect project idea.
 ## How It Works
 When the program is started, the user will be prompted to enter an input of '1', '2', or '3'. Entering '1' will send them directly to the game, where they are prompted to enter a number again to select the difficulty. The program will then enter a loop whose length is determined by the difficulty level. If the user enters the right answer, it will be marked correct. All correct or incorrect answers will count towards the final score, which will be listed in the score list. The user can then play again by selecting '1', '2' or '3'. If '2' is selected, it will show the score history. If '3' is selected, it will show the instructions. If '0' is entered, the program ends.
 
@@ -72,10 +73,12 @@ Your score is: 20.00%
 - [x] Quiz loop with scoring
 - [x] Handle missing/empty data files without crashing
 - [x] Save results in memory
+- [x] Implement advanced player-level questions (Schedule Feature)
 - [ ] Save results between runs
 - [ ] GUI / web interface
 - [ ] Implement multiple choice for question responses
-
+## System Diagram
+![System diagram](System_Diagram.png)
 ## Demo
 [3-minute walkthrough](https://youtu.be/example)
 
