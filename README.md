@@ -6,8 +6,8 @@ Many people claim to have NBA knowledge, known commonly as "ball knowledge", wit
 Basketball has been one of my favorite topics throughout my life. Whenever I went to school, I would talk about the NBA to my friends. I wanted to create a program that was somewhat related to my favorite topic, and a test to see if people have basketball knowledge seemed like the perfect project idea.
 ## How It Works
 When the program is started, the user will be prompted to enter an input of '1', '2', or '3'. Entering '1' will send them directly to the game, where they are prompted to enter a number again to select the difficulty. The program will then enter a loop whose length is determined by the difficulty level. If the user enters the right answer, it will be marked correct. All correct or incorrect answers will count towards the final score, which will be listed in the score list. The user can then play again by selecting '1', '2' or '3'. If '2' is selected, it will show the score history. If '3' is selected, it will show the instructions. If '0' is entered, the program ends.
-
-System diagram : https://github.com/evanbuckshin/CS19300-Final-Project/blob/e23a98d988e0a7dd4397aa1d390e7899e7ca5b8d/Final%20Project%20Flowchart.drawio
+## System Diagram
+![System diagram](System_Diagram.png)
 
 ## Tech Stack
 - **Language:** Java 25 (JDK 25+ required)
@@ -77,8 +77,6 @@ Your score is: 20.00%
 - [ ] Save results between runs
 - [ ] GUI / web interface
 - [ ] Implement multiple choice for question responses
-## System Diagram
-![System diagram](System_Diagram.png)
 ## Demo
 [3-minute walkthrough](https://youtu.be/example)
 

@@ -142,7 +142,7 @@ void playerPromptDraftYear() {
     Random r = new Random();
     int n = r.nextInt(playerData.size());
     Player p = playerData.get(n);
-    IO.println("What year was " + p.getName() + " drafted? Enter '-1' for players that went undrafted.");
+    IO.println("What year was " + p.getName() + " drafted? Enter '-1' for players that went undrafted."); //-1 for players undrafted because undrafted is a string in the csv file.
     try {
         int answer = Integer.parseInt(IO.readln());
         if (answer == p.getDraftYear()) {

@@ -28,7 +28,7 @@ public class DataFileParser {
         } catch (IOException e) {
             IO.println("Error reading team csv file ");
             e.printStackTrace();
-            System.exit(-1);
+            System.exit(-1); //If the player is undrafted, they will use -1 as a response.
         }
         return al;
     }
