@@ -1,25 +1,3 @@
-# CS19300-Final-Project
-NBA Basketball Trivia
-
-Project Goal:
-I am going to build a java program that quizzes the user on basic NBA questions. It will give you questions like 'who scored more points in their career, LeBron James or Michael Jordan?' It will track your score over time and give you a score based on your answers.
-
-MVP Scope:
-* Basic question system
-* Score tracking system
-* Sourcing data 
-
-Future Plans:
-* Score History
-* Advanced Questions
-
-Tech Stack:
-* Program language: Java
-* Data storage: Comma-separated data files
-* Data source: TBD, search for internet archives (Maybe basketball-reference.com)
-* Libraries: Java CSV parser
-
-
 # Final Project - NBA Quiz
 Java quiz that gives the user a certain amount of questions and relies on user input to generate a test score.
 ## The Problem
@@ -31,16 +9,18 @@ When the program is started, the user will be prompted to enter an input of '1',
 System diagram : https://github.com/evanbuckshin/CS19300-Final-Project/blob/e23a98d988e0a7dd4397aa1d390e7899e7ca5b8d/Final%20Project%20Flowchart.drawio
 
 ## Tech Stack
-- **Language:** Java 21 (JDK 21+ required)
-- **Library:** commons-codec-1.19.0.jar
+- **Language:** Java 25 (JDK 25+ required)
+- **Library:** 
+- Apache Commons CSV 1.14.1, plus its two dependency jars
 - commons-csv-1.14.1.jar
+- commons-codec-1.19.0.jar
 - commons-io-2.20.0.jar
-- **Data:** `data/team.csv` (30 nba teams + and their important information.);
-  `data/common_player_info.csv` (Many different NBA players and their information such as team played for and school attended.)
-- **Tools:** Git, draw.io, kaggle.com
+- **Data:** `src/data/team.csv` (30 nba teams + and their important information.);
+  `src/data/common_player_info.csv` (Many different NBA players and their information such as team played for and school attended.)
+- **Tools:** Git, draw.io, kaggle.com csv toolkit
 
 ## Setup
-1. Install JDK 21 or newer and check: `java -version`
+1. Install JDK 25 or newer and check: `java -version`
 2. Clone and enter the repo:
    ```
    git clone https://github.com/evanbuckshin/CS19300-Final-Project
@@ -50,7 +30,7 @@ System diagram : https://github.com/evanbuckshin/CS19300-Final-Project/blob/e23a
    ```
    javac -d src/out -cp "src/lib/*" src/src/*.java
    ```
-4. Run (also from the repo root, so the `data/` paths resolve):
+4. Run (also from the repo root, so the `src/data/` paths resolve):
    ```
    java -cp "src/out:src/lib/*" NBAQuiz
    ```

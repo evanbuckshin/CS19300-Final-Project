@@ -19,7 +19,6 @@ public class DataFileParser {
             for (CSVRecord record : format.parse(reader)) {
                 String name = record.get("nickname");
                 int year = (int) Double.parseDouble(record.get("year_founded"));
-                IO.println(name + " " + year);
                 al.add(new Team(name, year));
             }
         } catch (IOException e) {
